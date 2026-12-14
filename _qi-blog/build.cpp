@@ -65,6 +65,8 @@ void write(const fs::path& path, const string& data) {
 string icon(const string& name) {
     string paths;
     if (name == "search") paths = R"(<circle cx="10.5" cy="10.5" r="6.6"/><path d="m16 16 4.5 4.5"/>)";
+    else if (name == "arrow") paths = R"(<path d="M4 12h16m-7-7 7 7-7 7"/>)";
+    else if (name == "loop") paths = R"(<path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/>)";
     else if (name == "close") paths = R"(<path d="m6 6 12 12M18 6 6 18"/>)";
     else if (name == "github") paths = R"(<path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.69 1.14 1.69 1.14.99 1.7 2.59 1.21 3.22.92.1-.72.38-1.21.7-1.49-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.21 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.04-1.14 3.04-1.14.6 1.53.22 2.66.11 2.94.71.77 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.07 5.49.4.34.75 1.02.75 2.06v3.06c0 .3.21.65.77.54A11.1 11.1 0 0 0 12 .9z"/>)";
     else throw std::logic_error("Unknown icon: " + name);
@@ -80,7 +82,7 @@ string header(const string& base, const string& page) {
         return "<a href='" + base + href + "'" + (id == page ? " aria-current='page'" : "") + ">" + label + "</a>";
     };
     return "<a class='skip' href='#main'>跳至正文</a><header class='site-header'><div class='header-inner wrap'>" + wordmark(base) +
-        "<nav class='primary-nav' aria-label='主导航'>" + nav("archive", "notes/", "文章") + nav("topics", "topics/", "学习方向") + "</nav><div class='header-actions'><button class='search-button' type='button' data-open-search aria-haspopup='dialog' aria-label='搜索文章'>" +
+        "<nav class='primary-nav' aria-label='主导航'>" + nav("archive", "notes/", "文章") + nav("topics", "topics/", "学习方向") + nav("about", "about/", "关于") + "</nav><div class='header-actions'><button class='search-button' type='button' data-open-search aria-haspopup='dialog' aria-label='搜索文章'>" +
         icon("search") + "<span>搜索</span></button><a class='github-button' href='" + github + "' aria-label='Qi 的 GitHub 主页'>" +
         icon("github") + "<span>GitHub</span></a></div></div></header>";
 }
@@ -88,8 +90,8 @@ string header(const string& base, const string& page) {
 string footer(const string& base) {
     return "<footer class='site-footer'><div class='wrap footer-inner'>" + wordmark(base) +
          "<span>© 2026 Qi</span><a href='" + base + "about/'>关于作者</a></div></footer>"
-         "<dialog id='search-dialog' class='search-dialog' aria-label='搜索文章' data-index-src='" + base + "assets/search-index.js?v=reading-3'><div class='search-field'>" + icon("search") +
-         "<input id='search-input' type='search' aria-label='搜索文章关键词' placeholder='搜索文章或主题' autocomplete='off' spellcheck='false'>"
+         "<dialog id='search-dialog' class='search-dialog' aria-label='搜索文章' data-index-src='" + base + "assets/search-index.js?v=sections-1'><div class='search-field'>" + icon("search") +
+         "<input id='search-input' type='search' aria-label='搜索文章关键词' placeholder='搜索文章、章节或主题' autocomplete='off' spellcheck='false'>"
          "<button type='button' class='search-clear' data-clear-search hidden>清空</button>"
          "<button type='button' class='search-close' aria-label='关闭搜索' data-close-search>" + icon("close") +
          "</button></div><div class='search-body'><div id='search-suggestions'><p class='search-label'>常用关键词</p>"
@@ -106,7 +108,7 @@ string document(const string& base, const string& page, const string& title, con
         "<meta name='viewport' content='width=device-width,initial-scale=1'><meta name='theme-color' content='#ffffff'>"
         "<title>" + html_escape(title) + "</title><meta name='description' content='" + html_escape(desc) + "'>"
         "<link rel='icon' href='" + base + "assets/favicon.svg?v=wordmark-4' type='image/svg+xml'><link rel='stylesheet' href='" +
-        base + "assets/site.css?v=reading-jump-1'><script defer src='" + base + "assets/site.js?v=reading-focus-1'></script>"
+        base + "assets/site.css?v=field-1'><script defer src='" + base + "assets/site.js?v=field-1'></script>"
         "<noscript><style>.search-button,.filters{display:none}</style></noscript></head><body>" +
         header(base,page) + body + footer(base) + "</body></html>\n";
 }
@@ -155,8 +157,12 @@ string diagram_html(const Diagram& d) {
 
 string lesson_card(const Article& a, const string& base, const string& number = "") {
     std::ostringstream out;
+    const string thumbnail = "assets/" + a.slug + "-cover.webp";
+    const string cover = fs::is_regular_file(thumbnail) ? thumbnail : "assets/" + a.slug + ".webp";
+    const bool has_cover = fs::is_regular_file(cover);
     out << "<article class='note-row' data-group='" << a.group << "'><a href='" << base << "notes/" << a.slug
-        << "/'><div class='card-art'><img src='" << base << html_escape(a.visual) << "' loading='lazy' width='640' height='360' alt=''></div>"
+        << "/'><div class='card-art" << (has_cover ? " cover" : "") << "'><img src='" << base << html_escape(has_cover ? cover : a.visual)
+        << "' loading='lazy' width='640' height='360' alt=''></div>"
         << "<div class='card-copy'><div class='card-meta'><span class='topic'>" << (number.empty() ? a.topic : number) << "</span>" << duration(a)
         << "</div><h3>" << html_escape(a.title) << "</h3><p>" << html_escape(a.summary) << "</p></div></a></article>";
     return out.str();
@@ -176,14 +182,30 @@ string path_cards(const json& paths, const string& base) {
 }
 
 string homepage(const std::vector<Article>& articles, const json& library) {
+    const auto& featured = lookup(articles, "slam");
     std::ostringstream out;
-    out << "<main id='main' class='home wrap'><section class='course-hero'><div class='hero-copy'><span class='section-label'>精选 · 机器人入门</span>"
-        << "<h1>用模拟海龟<br>学 ROS 2</h1><p>从一个会画圆的小程序开始，认识节点、话题与服务，再录下一段运动，亲手回放。</p>"
-        << "<a class='plain-link feature-read' href='notes/ros2/'>阅读这篇文章</a></div>"
-        << "<figure class='hero-experiment'><a href='notes/ros2/' aria-label='阅读用模拟海龟学 ROS 2'><img src='assets/turtlesim-run.webp' "
-        << "alt='模拟海龟运动留下的圆弧' width='1000' height='1000' fetchpriority='high'></a>"
-        << "<figcaption>turtlesim 实录</figcaption></figure></section>"
-        << "<div class='home-reading'><section class='shelf' id='articles'><header class='section-heading'><h2>文章选读</h2><a href='notes/'>全部文章</a></header>"
+    out << "<main id='main' class='home wrap'><section class='course-hero'><div class='hero-copy'>"
+        << "<div class='feature-meta'><a href='topics/geometry/'>定位与建图</a>" << duration(featured) << "</div>"
+        << "<h1>视觉 SLAM 的<br>定位与建图原理</h1><p>相机绕了一圈，为什么地图上的终点却偏了半米？从两张照片的视差，讲到整条轨迹的回环校正。</p>"
+        << "<a class='feature-read' href='notes/slam/'>阅读全文" << icon("arrow") << "</a></div>"
+        << R"HTML(<figure class='terrain'>
+<div class='terrain-map'>
+<img src='assets/terrain.webp' width='1320' height='780' fetchpriority='high' alt='蓝色山地点云上的相机轨迹示意，空心圈是起点，橙色实心点是终点。'>
+<svg viewBox='0 0 660 390' aria-hidden='true' fill='none' stroke-linecap='round' stroke-linejoin='round'>
+  <path class='track-original'/>
+  <g class='track-active' stroke='#eb611f'>
+    <path class='track-line' stroke-width='3.2' d='M128 248 C155 202 192 224 241 185 S304 126 366 147 S413 209 486 192 S577 244 522 259 S441 289 383 275 S287 261 244 293 S188 322 148 294'/>
+    <g class='track-points' fill='white' stroke-width='2.4'>
+      <circle cx='241' cy='185' r='4.5'/><circle cx='366' cy='147' r='4.5'/><circle cx='486' cy='192' r='4.5'/>
+      <circle cx='522' cy='259' r='4.5'/><circle cx='383' cy='275' r='4.5'/><circle cx='244' cy='293' r='4.5'/>
+    </g>
+    <circle class='track-start' cx='128' cy='248' r='9' fill='white' stroke='#173550' stroke-width='3'/>
+    <circle class='track-end' cx='148' cy='294' r='6.5' fill='#eb611f' stroke='white' stroke-width='2'/>
+  </g>
+</svg>
+</div><figcaption><span class='track-status' aria-live='polite'>轨迹示意 · 终点偏移 0.5 米</span>
+<button type='button' class='track-toggle' hidden>)HTML" << icon("loop") << "<span>回环校正</span></button></figcaption></figure></section>"
+        << "<div class='home-reading'><section class='shelf' id='articles'><header class='section-heading'><h2>精选文章</h2><a href='notes/'>全部文章" << icon("arrow") << "</a></header>"
         << "<div class='note-list'>";
     for (const string slug : library.at("picks")) out << lesson_card(lookup(articles,slug),"");
     out << "</div></section><aside class='home-routes'><h2>学习方向</h2><nav aria-label='选择学习方向'>";
@@ -191,7 +213,7 @@ string homepage(const std::vector<Article>& articles, const json& library) {
         out << "<a href='topics/" << path.at("id").get<string>() << "/'><span>" << html_escape(path.at("name"))
             << "</span><span class='path-count'>" << path.at("notes").size() << " 篇</span></a>";
     }
-    out << "</nav><a class='plain-link' href='topics/'>查看全部方向</a></aside></div></main>";
+    out << "</nav></aside></div></main>";
     return document("./","home",brand + " · 机器人、视觉与计算机学习笔记","循序学习视觉、机器人、三维渲染与计算机系统。",out.str());
 }
 
@@ -260,7 +282,7 @@ string articlepage(const Article& a, const Article* previous, const Article* nex
     out << "<div class='reading-progress' aria-hidden='true'><span></span></div><main id='main' class='wrap reading-page'>"
         << "<nav class='crumbs' aria-label='面包屑'><a href='../../topics/'>学习方向</a><span>/</span><a href='" << route << "'>" << a.category << "</a></nav>"
         << "<header class='article-heading'><h1>"
-        << html_escape(a.title) << "</h1><p>" << html_escape(a.summary) << "</p><div class='byline'><span class='author'>Qi</span><i></i><time datetime='" << a.published
+        << html_escape(a.title) << "</h1><p>" << html_escape(a.summary) << "</p><div class='byline'><a class='author' href='../../about/'><img src='../../assets/author-avatar.jpg' width='28' height='28' alt=''>Qi</a><i></i><time datetime='" << a.published
         << "'>" << a.published << "</time><i></i>" << duration(a) << "<i></i><span>第 " << position+1 << " / " << path.at("notes").size()
         << " 课</span></div></header>";
     for (size_t i=0; i<a.sections.size(); ++i) {
@@ -274,7 +296,7 @@ string articlepage(const Article& a, const Article* previous, const Article* nex
         if (a.slug=="ros2" && i+1==a.communication_section)
             toc << "<li class='diagram-toc'><a href='#communication'>互动 · 三种通信方式</a></li>";
     }
-    out << "<div class='reading-layout'><nav class='toc' aria-label='文章目录'><details open><summary>文章目录</summary><ol>" << toc.str()
+    out << "<div class='reading-layout'><nav class='toc' aria-label='文章目录'><details open><summary>文章目录<span class='current-section' aria-hidden='true'></span></summary><ol>" << toc.str()
         << "<li><a href='#sources'>延伸阅读</a></li></ol></details></nav><article class='prose'>"
         << "<div class='article-intro'><p>" << prose(a.intro) << "</p></div>";
     size_t id=0;
@@ -376,7 +398,10 @@ int main() try {
             const Article* previous=i ? &lookup(articles,slugs.at(i-1).get_ref<const string&>()) : nullptr;
             write(destination/"notes"/a.slug/"index.html",articlepage(a,previous,next,i,path));
             ordered.push_back(a);
-            index.push_back({{"slug",a.slug},{"title",a.title},{"summary",a.summary},{"topic",a.topic},{"keywords",a.keywords + " " + a.category}});
+            json headings = json::array();
+            for (const auto& section : a.sections) headings.push_back(section.at("title"));
+            index.push_back({{"slug",a.slug},{"title",a.title},{"summary",a.summary},{"topic",a.topic},
+                             {"keywords",a.keywords + " " + a.category},{"headings",headings}});
         }
         write(destination/"topics"/path.at("id").get<string>()/"index.html",path_page(path,articles));
     }

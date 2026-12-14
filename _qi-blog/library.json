@@ -1,7 +1,8 @@
 {
   "picks": [
     "gaussian-splatting",
-    "stereo-disparity-depth",
+    "ros2",
+    "opencv",
     "gpt-sampling"
   ],
   "paths": [

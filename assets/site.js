@@ -22,14 +22,17 @@
     let entries = [];
     let pendingEnter;
 
+    function searchField(value) {
+      const text = normalize(value);
+      return {text, words: text.match(/[\p{Script=Latin}\p{N}]+/gu) || []};
+    }
+
     function finishIndex() {
       if (Array.isArray(window.QI_ARTICLES)) {
         entries = window.QI_ARTICLES.map(article => {
-          const fields = [article.title, article.topic, article.slug, article.keywords, article.summary].map(value => {
-            const text = normalize(value || '');
-            return {text, words: text.match(/[\p{Script=Latin}\p{N}]+/gu) || []};
-          });
-          return {article, fields};
+          const fields = [article.title, article.topic, article.slug, article.keywords, article.summary].map(searchField);
+          const headings = (article.headings || []).map(searchField);
+          return {article, fields, headings};
         });
         indexState = 'ready';
       } else {
@@ -61,17 +64,22 @@
       document.head.append(script);
     }
 
-    function score(fields, terms) {
+    function contains(field, term) {
+      return term.han ? field.text.includes(term.text) : field.words.some(word => word.startsWith(term.text));
+    }
+
+    function matchArticle({article, fields, headings}, terms) {
       let total = 0;
+      const sectionTerms = [];
       for (const term of terms) {
-        const index = fields.findIndex(field => term.han
-          ? field.text.includes(term.text)
-          : field.words.some(word => word.startsWith(term.text)));
-        if (index === -1) return 0;
-        total += fields.length - index;
-        if (fields[index].text === term.text) total += 2;
+        const index = fields.findIndex(field => contains(field, term));
+        if (index < 0 || index > 2) sectionTerms.push(term);
+        if (index >= 0) total += fields.length - index + (fields[index].text === term.text ? 2 : 0);
       }
-      return total;
+      const section = sectionTerms.length ? headings.findIndex(field =>
+        sectionTerms.every(term => contains(field, term))) : -1;
+      if (section < 0 && sectionTerms.some(term => !fields.some(field => contains(field, term)))) return null;
+      return {article, section, score: total + (section >= 0 ? 3 : 0)};
     }
 
     function renderResults(resetScroll = true) {
@@ -79,19 +87,22 @@
       const words = query.replace(/(\p{Script=Han}+)/gu, ' $1 ').match(/[\p{L}\p{N}]+/gu) || [];
       const terms = words.map(text => ({text, han: /\p{Script=Han}/u.test(text)}));
       const matches = terms.length
-        ? entries.map(({article, fields}) => ({article, score: score(fields, terms)}))
-          .filter(match => match.score > 0)
+        ? entries.map(entry => matchArticle(entry, terms))
+          .filter(Boolean)
           .sort((a, b) => b.score - a.score)
-          .map(match => match.article)
         : [];
       const fragment = document.createDocumentFragment();
-      for (const article of matches.slice(0, visibleCount)) {
+      for (const {article, section} of matches.slice(0, visibleCount)) {
         const link = document.createElement('a');
         link.className = 'result-link';
         link.href = base + 'notes/' + encodeURIComponent(article.slug) + '/';
         const topic = document.createElement('span');
         topic.className = 'result-topic';
         topic.textContent = article.topic;
+        if (section >= 0) {
+          link.hash = 's' + (section + 1);
+          topic.textContent += ' · ' + article.headings[section];
+        }
         const title = document.createElement('span');
         title.className = 'result-title';
         title.textContent = article.title;
@@ -142,6 +153,13 @@
     }
 
     status.setAttribute('role', 'status');
+    results.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link?.hash && link.pathname === location.pathname && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        opener = null;
+        dialog.close();
+      }
+    });
     document.querySelectorAll('[data-open-search]').forEach(button => {
       button.addEventListener('click', event => {
         event.preventDefault();
@@ -298,9 +316,62 @@
     return animateIn;
   }
 
+  function setupLoopClosure() {
+    const button = document.querySelector('.track-toggle');
+    if (!button) return;
+    const status = document.querySelector('.track-status');
+    const original = document.querySelector('.track-original');
+    const line = document.querySelector('.track-line');
+    const markers = document.querySelectorAll('.track-points circle, .track-end');
+    const route = line.getAttribute('d');
+    original.setAttribute('d', route);
+    const legs = route.split(/(?=[CS])/).slice(1).map(leg => ({
+      command: leg[0], coordinates: leg.slice(1).trim().split(/\s+/).map(Number)
+    }));
+    const end = markers[markers.length-1];
+    const origin = document.querySelector('.track-start');
+    const driftX = end.cx.baseVal.value - origin.cx.baseVal.value;
+    const driftY = end.cy.baseVal.value - origin.cy.baseVal.value;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let progress = 0, closed = false, frame;
+
+    // Spread the illustrative drift over seven legs, keeping the first pose fixed.
+    function draw(value) {
+      progress = value;
+      const dx = -driftX * value / legs.length, dy = -driftY * value / legs.length;
+      let path = route.slice(0, route.indexOf('C'));
+      legs.forEach(({command, coordinates}, i) => {
+        markers[i].setAttribute('transform', `translate(${dx*(i+1)} ${dy*(i+1)})`);
+        path += command;
+        for (let j = 0; j < coordinates.length; j += 2) {
+          const weight = i + 1 - (coordinates.length - j - 2) / 6;
+          path += `${coordinates[j]+dx*weight} ${coordinates[j+1]+dy*weight} `;
+        }
+      });
+      line.setAttribute('d', path);
+      original.style.opacity = String(.72*value);
+    }
+
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      cancelAnimationFrame(frame);
+      closed = !closed;
+      const start = performance.now(), from = progress, to = Number(closed);
+      button.querySelector('span').textContent = closed ? '查看原轨迹' : '回环校正';
+      status.textContent = closed ? '起终点重合 · 虚线为原轨迹' : '轨迹示意 · 终点偏移 0.5 米';
+      function step(now) {
+        const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (now-start)/580));
+        draw(from + (to-from)*t*t*(3-2*t));
+        if (t < 1) frame = requestAnimationFrame(step);
+      }
+      frame = requestAnimationFrame(step);
+    });
+  }
+
   function setupIllustration() {
-    const link = document.querySelector('.figure-zoom');
-    if (!link || typeof HTMLDialogElement === 'undefined') return;
+    const links = document.querySelectorAll('.figure-zoom, .ex-zoom');
+    if (!links.length || typeof HTMLDialogElement === 'undefined') return;
+    let opener;
     const dialog = document.createElement('dialog');
     dialog.className = 'figure-dialog';
     dialog.setAttribute('aria-label', '放大图解');
@@ -309,7 +380,6 @@
     close.className = 'quiet-button';
     close.textContent = '关闭图解';
     const image = document.createElement('img');
-    image.alt = link.closest('figure').querySelector('.caption-text').textContent;
     const viewport = document.createElement('div');
     viewport.className = 'figure-viewport';
     viewport.tabIndex = 0;
@@ -321,9 +391,14 @@
     viewport.append(image);
     dialog.append(close, hint, viewport);
     document.body.append(dialog);
-    link.addEventListener('click', event => {
+    for (const link of links) link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      opener = link;
+      const step = link.closest('.ex-frame');
+      const playing = link.closest('figure').querySelector('[data-ex-play][aria-pressed=true]');
+      playing?.click();
+      image.alt = step ? step.querySelector('img').alt : link.closest('figure').querySelector('.caption-text').textContent;
       image.src = link.href;
       dialog.showModal();
       viewport.scrollLeft = 0;
@@ -331,7 +406,31 @@
     });
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => link.focus());
+    dialog.addEventListener('close', () => opener.focus({preventScroll: true}));
+  }
+
+  function setupCodeCopy() {
+    if (!navigator.clipboard?.writeText) return;
+    for (const block of document.querySelectorAll('.terminal')) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = '复制代码';
+      button.setAttribute('aria-live', 'polite');
+      let reset;
+      button.addEventListener('click', async () => {
+        clearTimeout(reset);
+        const code = block.querySelector('code');
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = '已复制';
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          button.textContent = '请手动复制';
+        }
+        reset = setTimeout(() => { button.textContent = '复制代码'; }, 2000);
+      });
+      block.querySelector('figcaption').append(button);
+    }
   }
 
   function setupPrefetch() {
@@ -433,6 +532,7 @@
     if (!toc) return () => {};
     const details = toc.querySelector('details');
     const summary = details.querySelector('summary');
+    const chapter = summary.querySelector('.current-section');
     const wide = matchMedia('(min-width: 1100px)');
     const sections = [...toc.querySelectorAll('a[href^="#"]')].map(link => ({
       link, target: document.getElementById(link.hash.slice(1))
@@ -472,6 +572,7 @@
       if (changed) {
         if (active) active.link.removeAttribute('aria-current');
         current.link.setAttribute('aria-current', 'location');
+        chapter.textContent = current.link.textContent;
       }
       active = current;
       if (wide.matches && details.open) {
@@ -516,7 +617,9 @@
       readingResize.observe(document.querySelector('.toc'));
       schedule();
     }
+    setupLoopClosure();
     setupIllustration();
+    setupCodeCopy();
     setupSearch();
     setupFilters(setupMotion());
     setupPrefetch();

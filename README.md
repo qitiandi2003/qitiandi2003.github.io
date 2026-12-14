@@ -18,4 +18,6 @@ python3 -m http.server --bind 127.0.0.1 8000
 
 打开 `http://127.0.0.1:8000/` 预览。将源文件、生成的静态页面和搜索索引一并推至 `master` 后，由 GitHub Pages 发布。程序化教学图保存在 `assets/lessons/`，数值演示在 `assets/diagrams.js`，ROS 2 通信演示在 `assets/ros-communication.js`。
 
-首页配图来自本机 ROS 2 Lyrical 的 turtlesim 1.10.9 运行截图。仿真同时接收前进速度 3.3 与角速度 0.9 rad/s。课程命令按 ROS 2 Jazzy 文档编写，正文列出了两个发行版的接口区别。
+首页的山地点云是程序生成的回环校正示意图。需要改地形时，安装 libwebp 开发库后，按 `_qi-blog/terrain.cpp` 文件头的命令编译，在仓库根目录运行 `/tmp/qi-terrain`。常规构建直接使用已有的 `assets/terrain.webp`。
+
+文章列表依次查找缩略图 `assets/<slug>-cover.webp` 和封面 `assets/<slug>.webp`，两者都没有时使用正文教学图。

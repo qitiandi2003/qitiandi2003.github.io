@@ -1,5 +1,13 @@
 window.QI_ARTICLES = [
   {
+    "headings": [
+      "先给地图选一个原点",
+      "相机测到的是方向，距离要另找依据",
+      "两张照片怎样给出远近",
+      "一段连续运动怎样被追踪",
+      "绕一圈为何还需要回环",
+      "从三张照片读懂一次跟踪失败"
+    ],
     "keywords": "SLAM 视觉定位 关键帧 位姿 跟踪 回环 Tcw ORB-SLAM3 定位与建图",
     "slug": "slam",
     "summary": "从左右移动时物体的视差出发，理解相机怎样估计自身运动、恢复路标位置，并在绕回起点时校正轨迹。",
@@ -7,6 +15,14 @@ window.QI_ARTICLES = [
     "topic": "SLAM"
   },
   {
+    "headings": [
+      "先规定移动哪一份点云",
+      "拿三个桌角手算一轮",
+      "加入旋转时，先比较点的形状",
+      "为什么要反复寻找配对",
+      "点到面误差为什么会漏掉一种运动",
+      "先决定成功指什么，再读误差"
+    ],
     "keywords": "ICP 点云配准 Open3D 点到面 残差 最近邻 fitness RMSE 定位与建图",
     "slug": "icp",
     "summary": "用两组桌角坐标手算一次配准，再看复杂场景中的旋转、初始位姿、点到面残差和几何退化。",
@@ -14,6 +30,14 @@ window.QI_ARTICLES = [
     "topic": "ICP"
   },
   {
+    "headings": [
+      "一张图里有两个原点",
+      "矩阵乘法在这里做了哪两步",
+      "从镜头中心的定义推回去",
+      "加一个九十度旋转试算",
+      "把地图上的点送回原图",
+      "用完整数字把一个路标送回图像"
+    ],
     "keywords": "SfM COLMAP 位姿 相机中心 四元数 重投影 图像匹配 轨迹 定位与建图",
     "slug": "colmap-camera-centers",
     "summary": "从两个坐标系出发推导相机中心 C = −Rᵀt，手算一次旋转，并把三维点投回像素检验方向。",
@@ -21,6 +45,14 @@ window.QI_ARTICLES = [
     "topic": "SfM"
   },
   {
+    "headings": [
+      "一帧中的点并非同时出现",
+      "手算一个点该挪到哪里",
+      "转动与时钟误差怎样换算成位置误差",
+      "IMU 提供扫描之间的运动线索",
+      "用两段数据区分时序问题",
+      "把点的三种时间说明白"
+    ],
     "keywords": "LiDAR IMU LIO 去畸变 扫描时间 状态传播 协方差 定位与建图",
     "slug": "livo-scan-time",
     "summary": "用一堵墙和一次匀速扫描解释点的采样时刻、IMU 运动估计，以及如何把一帧点云归到同一个参考时刻。",
@@ -28,6 +60,13 @@ window.QI_ARTICLES = [
     "topic": "雷达惯性里程计"
   },
   {
+    "headings": [
+      "盒子里有没有一张平面",
+      "先学会分解一次测量误差",
+      "测到四厘米差距意味着什么",
+      "权重和排除异常各管什么",
+      "检验权重是否与实际误差相配"
+    ],
     "keywords": "概率体素地图 LiDAR 法向 残差协方差 点到面 退化 定位与建图",
     "slug": "voxel-plane-confidence",
     "summary": "从盒子里的点怎样确定一张平面讲起，用有误差的尺读数演算标准化残差，理解点到面约束的权重。",
@@ -35,6 +74,13 @@ window.QI_ARTICLES = [
     "topic": "概率体素地图"
   },
   {
+    "headings": [
+      "先预测这块纹理会落在哪里",
+      "一组三个像素的练习",
+      "亮度梯度把“差多少”变成“往哪移”",
+      "亮度也有自己的变化规律",
+      "位移较大时，怎样重新接近正确纹理"
+    ],
     "keywords": "直接法 VIO 光度残差 相对增益 图块 梯度 曝光 里程计 定位与建图",
     "slug": "photometric-patches",
     "summary": "把一块小纹理在两帧间的亮度差写成误差，再用三个灰度读数看清纹理方向与曝光变化带来的歧义。",
@@ -42,6 +88,13 @@ window.QI_ARTICLES = [
     "topic": "直接法视觉里程计"
   },
   {
+    "headings": [
+      "先把可能的地点缩到几处",
+      "让站牌上的角点接到三维地图",
+      "一次随机抽样能得到多少信心",
+      "用一个没有参加求解的位置复核",
+      "从候选集合定位失败环节"
+    ],
     "keywords": "HLoc NetVLAD SuperPoint LightGlue PnP RANSAC 检索 重定位 定位与建图",
     "slug": "visual-relocalization",
     "summary": "把图像检索、局部特征匹配与二维到三维的位姿估计串成一次定位，用重投影和独立深度复核候选地点。",
@@ -49,6 +102,13 @@ window.QI_ARTICLES = [
     "topic": "视觉重定位"
   },
   {
+    "headings": [
+      "先从大量旧扫描里找出候选",
+      "描述子到底保存了哪些空间信息",
+      "手画一座有对称性的走廊",
+      "多走一步会增加哪类证据",
+      "把一次“找错房间”分解成两个分数"
+    ],
     "keywords": "LiDAR 地点识别 Scan Context ICP 全局定位 几何歧义 map odom 定位与建图",
     "slug": "lidar-place-ambiguity",
     "summary": "从一圈距离测量构造地点描述，区分候选检索、几何对齐与连续观察，理解什么时候只能保留多个可能位置。",
@@ -56,6 +116,13 @@ window.QI_ARTICLES = [
     "topic": "激光重定位"
   },
   {
+    "headings": [
+      "节点记位置，边记两次观察的关系",
+      "用两段路理解优化在改什么",
+      "两段里程精度不同时会怎样",
+      "地图跳了一下，怎样解释",
+      "想验证一次回环，保留哪三幅图"
+    ],
     "keywords": "RTAB-Map 图优化 位姿图 回环 里程计 图约束 闭环 定位与建图",
     "slug": "rtabmap-pose-graph",
     "summary": "把走廊往返画成由关键帧和相对运动组成的图，手算两段里程的折中解，再辨别真假回环。",
@@ -63,6 +130,13 @@ window.QI_ARTICLES = [
     "topic": "RTAB-Map"
   },
   {
+    "headings": [
+      "先弄清哪些数据共享坐标",
+      "算出第二张图往哪里放",
+      "一条跨图连接能约束哪些运动",
+      "当一次扫描自己也已经走歪",
+      "一个闭合小环能暴露矛盾的边"
+    ],
     "keywords": "多会话建图 点云拼接 位姿图 全局配准 因子图 鲁棒估计 定位与建图",
     "slug": "multi-session-graph",
     "summary": "用两次独立的楼层扫描建立跨图约束，计算一个二维变换，并通过未参与配准的结构检查拼接结果。",
@@ -70,6 +144,13 @@ window.QI_ARTICLES = [
     "topic": "多会话建图"
   },
   {
+    "headings": [
+      "新照片如何找到自己在旧房间里的位置",
+      "从注册到三角化，再到联合调整",
+      "为什么只在原地转动还不够",
+      "让原有画面也参加复核",
+      "留哪些图片才能检验真的变好了"
+    ],
     "keywords": "补拍 增量重建 固定位姿 COLMAP 稀疏点云 高斯训练 新旧视图 增量训练 基线 定位与建图",
     "slug": "splat-incremental",
     "summary": "区分新照片定位、三角化和联合优化，从两段有重叠的拍摄理解怎样扩展模型并复查旧视角。",
@@ -77,6 +158,13 @@ window.QI_ARTICLES = [
     "topic": "增量重建"
   },
   {
+    "headings": [
+      "从四个格子理解一条测量",
+      "从二维格纸折到三维八叉树",
+      "一次命中为什么只算一份证据",
+      "只有点的位置时会丢掉什么",
+      "从概率读出地图时还少了一个选择"
+    ],
     "keywords": "OctoMap 八叉树 体素 占据 自由空间 未知 语义 标注 定位与建图",
     "slug": "octomap-free-unknown",
     "summary": "沿一条测距射线手画三类空间，理解为什么空白点云无法直接表示通道，以及多次观测如何更新体素。",
@@ -84,6 +172,13 @@ window.QI_ARTICLES = [
     "topic": "OctoMap"
   },
   {
+    "headings": [
+      "旧地图与眼前观测各记一件事",
+      "时间和空间分别会留下多大的影子",
+      "看一排体素怎样更新",
+      "把局部更新与导航故障分开看",
+      "读懂“障碍消失”的三种时间线"
+    ],
     "keywords": "局部规划 滚动体素 动态障碍 射线 时间衰减 TTL 全局路径 定位与建图",
     "slug": "rolling-obstacle-map",
     "summary": "把一把临时搬到过道里的椅子写入局部地图，分清命中、射线清除、过期和移出滚动窗口各自表示什么。",
@@ -91,6 +186,13 @@ window.QI_ARTICLES = [
     "topic": "动态障碍"
   },
   {
+    "headings": [
+      "用一把尺确定尺度",
+      "放平地板，再确定朝向",
+      "做一次含缩放、旋转和平移的换算",
+      "怎样让选中的地砖成为导航目标",
+      "用一条未参与对齐的量测验收"
+    ],
     "keywords": "数字孪生 导航 地面 坐标系 尺度 对齐 Nav2 footprint 通行 定位与建图",
     "slug": "twin-floor-frame",
     "summary": "利用已知距离、地面平面和前进方向恢复模型的米制参考系，再用独立量测核对地图里的位置与通行宽度。",
@@ -98,6 +200,13 @@ window.QI_ARTICLES = [
     "topic": "数字孪生"
   },
   {
+    "headings": [
+      "先决定什么算合法的一步",
+      "A* 怎样挑下一个节点",
+      "四邻域与八邻域要配不同的估计",
+      "地图里两条路哪条更便宜",
+      "给能绕开的障碍做一次对角检查"
+    ],
     "keywords": "A* 体素规划 地形 支撑 坡度 足迹 代价 启发函数 定位与建图",
     "slug": "grounded-astar",
     "summary": "先把体素地图变成机器人能够移动的图，再手算一次 A* 排序，比较绕行距离与贴近障碍的代价。",
@@ -105,6 +214,12 @@ window.QI_ARTICLES = [
     "topic": "地形规划"
   },
   {
+    "headings": [
+      "宽乘高，为什么还少几个字节",
+      "图像对象和像素可能有不同寿命",
+      "选择复制，还是持有采集结果",
+      "用一块会被改写的灰度图重现实验"
+    ],
     "keywords": "工业相机 采集 C++ OpenCV cv::Mat Bayer 行跨度 buffer 生命周期 内存 感知与标定",
     "slug": "camera-frame-buffer",
     "summary": "理解像素格式、行跨度和缓冲区所有权，排查花屏、偏色与跨线程图像串帧。",
@@ -112,6 +227,12 @@ window.QI_ARTICLES = [
     "topic": "工业相机"
   },
   {
+    "headings": [
+      "亮度变化发生在哪个方向",
+      "从一块区域得到一个峰",
+      "什么时候应当宣布这一帧找不到",
+      "在原图上把误差看清楚"
+    ],
     "keywords": "OpenCV 计算机视觉 Sobel 边缘检测 液面 梯度 绿色通道 BGR 感知与标定",
     "slug": "opencv",
     "summary": "把一块图像压成一条亮度变化曲线，从峰的位置找液面，再把裁剪坐标换回原图。",
@@ -119,6 +240,12 @@ window.QI_ARTICLES = [
     "topic": "OpenCV"
   },
   {
+    "headings": [
+      "一帧里怎样挑出像刻度的线",
+      "在窗口里同时看抖动和偏差",
+      "让错误锁定有机会暴露",
+      "用带滞回的状态区分进入与离开"
+    ],
     "keywords": "自动定容 瓶身 刻度线 锁定 Sobel HoughLinesP GapStability OpenCV 稳定窗口 感知与标定",
     "slug": "scale-lock",
     "summary": "用候选线的位置窗口区分“短时抖动小”和“位置已经对准”。",
@@ -126,6 +253,12 @@ window.QI_ARTICLES = [
     "topic": "刻度检测"
   },
   {
+    "headings": [
+      "先把要找的点约束在一条线上",
+      "把一像素带进公式",
+      "匹配算法怎样选中这一列",
+      "量程该由多大误差决定"
+    ],
     "keywords": "SGM SGBM 视差 双目 深度 RealSense 极线校正 基线 定点 感知与标定",
     "slug": "stereo-disparity-depth",
     "summary": "左右图像中同一点的横向偏移可以换算成深度。距离越远，一像素误差的代价越大。",
@@ -133,6 +266,12 @@ window.QI_ARTICLES = [
     "topic": "SGM 双目深度"
   },
   {
+    "headings": [
+      "一张照片有好几个时刻",
+      "四毫秒会移动多少像素",
+      "用运动目标观察配对是否合适",
+      "用往返运动隔离时间误差"
+    ],
     "keywords": "双目 工业相机 曝光 同步 时间戳 硬件触发 增益 运动模糊 感知与标定",
     "slug": "stereo-trigger-exposure",
     "summary": "区分触发、曝光、设备时间戳和到达时间，估算时间差怎样污染立体匹配。",
@@ -140,6 +279,12 @@ window.QI_ARTICLES = [
     "topic": "双目采集"
   },
   {
+    "headings": [
+      "往返一次，先写明符号",
+      "一个通过检查的像素，和一个失败的像素",
+      "一致性能够证明什么",
+      "把“更严格”换成两张统计表"
+    ],
     "keywords": "CREStereo 左右一致性 双目匹配 视差掩码 置信度 亚像素 深度 感知与标定",
     "slug": "crestereo-confidence",
     "summary": "从左图出发找到右图，再从右图走回来，检查同一个像素能否回到起点。",
@@ -147,6 +292,12 @@ window.QI_ARTICLES = [
     "topic": "CREStereo"
   },
   {
+    "headings": [
+      "用投影把四个角连起来",
+      "正视时可以先拿尺估一遍",
+      "标签在镜头前，相机在标签的哪里？",
+      "让测量有可以对照的答案"
+    ],
     "keywords": "AprilTag 标签 PnP 平面标靶 相机位姿 距离 检测边长 重投影 感知与标定",
     "slug": "apriltag-pose-check",
     "summary": "四个检测角点提供图像位置，标记的真实边长为距离提供尺度。",
@@ -154,6 +305,12 @@ window.QI_ARTICLES = [
     "topic": "AprilTag"
   },
   {
+    "headings": [
+      "三种东西容易混在一起",
+      "用一个点读懂变换方向",
+      "八毫秒在图像里有多大",
+      "怎样判断这段运动可用于标定"
+    ],
     "keywords": "标定 相机 IMU Kalibr 外参 时间同步 坐标系 calibration 感知与标定",
     "slug": "calibration",
     "summary": "从一段转动和一个三维点开始，弄清联合标定要估计的旋转、平移与时差。",
@@ -161,6 +318,12 @@ window.QI_ARTICLES = [
     "topic": "联合标定"
   },
   {
+    "headings": [
+      "两种传感器看见同一块板",
+      "从三维坐标走到像素",
+      "板上的残差和场景里的边缘",
+      "近处偏得多，还是远近一起偏？"
+    ],
     "keywords": "Fast-Livo2 FAST-Calib FAST-Calib2 LiDAR 雷达 相机 外参 反光圆环 ArUco 圆心 RMSE 重投影 时间同步 感知与标定",
     "slug": "lidar-camera-calibration",
     "summary": "从一组三维圆心估计刚体变换，再用自然场景中的边缘检查投影。",
@@ -168,6 +331,12 @@ window.QI_ARTICLES = [
     "topic": "雷达与相机标定"
   },
   {
+    "headings": [
+      "一条事件记录了什么",
+      "一张事件图是怎样积出来的",
+      "固定时长和固定事件数",
+      "当一串事件里同时有运动与闪烁"
+    ],
     "keywords": "事件相机 Prophesee 事件流 极性 时间戳 时间窗 RGBD ROS2 感知与标定",
     "slug": "event-camera-windows",
     "summary": "读懂一个事件的四个字段，再选择时间窗，把异步观测积成可看的轮廓。",
@@ -175,6 +344,13 @@ window.QI_ARTICLES = [
     "topic": "事件相机"
   },
   {
+    "headings": [
+      "让相邻照片认出同一个位置",
+      "从一段视频中挑出关键帧",
+      "把一次拍摄排成有重叠的路线",
+      "照片的时间要和运动对上",
+      "拍完用一个角点自检"
+    ],
     "keywords": "3DGS 训练数据 相机轨迹 曝光时刻 相机外参 COLMAP Nerfstudio 重投影 图形渲染",
     "slug": "livo-gs-keyframes",
     "summary": "用一把椅子练习拍摄，理解照片重叠、视差、曝光时刻与相机位姿怎样共同影响重建。",
@@ -182,6 +358,13 @@ window.QI_ARTICLES = [
     "topic": "3DGS 数据采集"
   },
   {
+    "headings": [
+      "四个点可以组成什么",
+      "三角面有朝向，外观看起来也会变",
+      "扫描中的空白有两种解释",
+      "点之间多远才可以连成面",
+      "检查一个模型是否适合你的用途"
+    ],
     "keywords": "Mesh 三角网格 拓扑 Open3D 孔洞 非流形 表面重建 几何验收 图形渲染",
     "slug": "mesh-inspection",
     "summary": "从四个角点拼出一块平板，弄清顶点、三角面、法向以及真实开口和采样空洞的区别。",
@@ -189,6 +372,14 @@ window.QI_ARTICLES = [
     "topic": "三角网格"
   },
   {
+    "headings": [
+      "照片先要放回各自的位置",
+      "一个高斯怎样画出一片颜色",
+      "两个高斯落在同一个像素上",
+      "这些色斑怎样学出椅子的样子",
+      "为什么换视角时可以很快",
+      "用一张没参加训练的照片检查"
+    ],
     "keywords": "3DGS GS 高斯泼溅 Gaussian Splatting 新视角 3D 重建 渲染 球谐 图形渲染",
     "slug": "gaussian-splatting",
     "summary": "一组三维色斑如何从不同角度画出同一间屋子？从一个像素的颜色混合开始，理解 3D Gaussian Splatting。",
@@ -196,6 +387,13 @@ window.QI_ARTICLES = [
     "topic": "3DGS"
   },
   {
+    "headings": [
+      "同一个像素能看见多远",
+      "遮挡边附近为什么容易出错",
+      "用三张照片做对照",
+      "把移动相机和改变分辨率分开试",
+      "怎样知道处理确实有效"
+    ],
     "keywords": "3DGS 伪影 高斯 透明度 多视角 MVS 遮挡 深度 光栅化 图形渲染",
     "slug": "multiview-floaters",
     "summary": "换一个观察位置，利用视差、遮挡和深度判断一块悬浮颜色的来源。",
@@ -203,6 +401,12 @@ window.QI_ARTICLES = [
     "topic": "多视角诊断"
   },
   {
+    "headings": [
+      "只用一本五个词的小词典",
+      "从挑一个长词，到比较整条路径",
+      "搜不到词，要查索引和查询两端",
+      "用字的位置记词，才能比较边界"
+    ],
     "keywords": "NLP 中文分词 FMM RMM 双向最大匹配 jieba TextRank 自定义词典 机器学习",
     "slug": "word-segmentation",
     "summary": "用“研究生命起源”比较两种查词方向，再看分词边界怎样影响搜索。",
@@ -210,6 +414,12 @@ window.QI_ARTICLES = [
     "topic": "中文分词"
   },
   {
+    "headings": [
+      "先说清楚在数什么",
+      "一封短邮件怎样得到两个分数",
+      "一封邮件里的证据能抵消多少",
+      "怎样知道测试结果可信"
+    ],
     "keywords": "朴素贝叶斯 垃圾邮件 MultinomialNB TF-IDF SMOTE 数据泄漏 分类 机器学习",
     "slug": "bayes-mail",
     "summary": "用三个词在两类邮件里的计数算出类别分数，再检查模型为什么会误判从没见过的邮件。",
@@ -217,6 +427,12 @@ window.QI_ARTICLES = [
     "topic": "朴素贝叶斯"
   },
   {
+    "headings": [
+      "把一句话改写成预测题",
+      "训练时究竟改了哪些数",
+      "手算一次“邻居有多近”",
+      "区分词频、词义与模型版本"
+    ],
     "keywords": "Word2Vec Gensim CBOW Skip-gram embedding 相似度 分布式表示 机器学习",
     "slug": "word-embeddings",
     "summary": "用同一句话造出两类训练题，再算一次余弦相似度，理解词向量中的“邻居”。",
@@ -224,6 +440,12 @@ window.QI_ARTICLES = [
     "topic": "词向量"
   },
   {
+    "headings": [
+      "让网络逐个读字符",
+      "分类只需要整串的一个标签",
+      "生成会在每一步提一个新问题",
+      "给分类与生成分别设一把尺"
+    ],
     "keywords": "RNN GRU Elman 姓氏 条件生成 字符模型 填充 字符串 分类 机器学习",
     "slug": "surname-rnn",
     "summary": "同一串字符既可以提供一个类别标签，也可以拆成一串“下一个字符”的预测题。",
@@ -231,6 +453,13 @@ window.QI_ARTICLES = [
     "topic": "字符 RNN"
   },
   {
+    "headings": [
+      "读完原句，准备第一个译词",
+      "训练时把目标错开一格",
+      "注意力给长句另一条读取通道",
+      "读一条输出，顺便检查停笔条件",
+      "遇到短译文，先检查它怎样收尾"
+    ],
     "keywords": "机器翻译 Seq2Seq LSTM teacher forcing 德英 Multi30K 注意力 对齐 机器学习",
     "slug": "seq2seq-translation",
     "summary": "从德语短句的第一个英语词开始，理解编码器、解码器、教师强制和注意力各在哪里起作用。",
@@ -238,6 +467,12 @@ window.QI_ARTICLES = [
     "topic": "Seq2Seq"
   },
   {
+    "headings": [
+      "文字进入模型之前",
+      "分类器怎样得到两个分数",
+      "预训练学会读句子，微调学习标签",
+      "从分类分数看一次参数更新"
+    ],
     "keywords": "BERT 中文 情感分析 Hugging Face 微调 分类 mask token Transformers 机器学习",
     "slug": "bert-sentiment",
     "summary": "跟随一条有转折的酒店评论，从分词、截断到两个类别分数，检查模型真正看到了什么。",
@@ -245,6 +480,13 @@ window.QI_ARTICLES = [
     "topic": "BERT 分类"
   },
   {
+    "headings": [
+      "一次预测给出一整列分数",
+      "温度控制分布的尖锐程度",
+      "top-k 和 top-p 保留哪些选择",
+      "输出在哪里结束",
+      "逐步最可能，和整句最可能"
+    ],
     "keywords": "GPT 自回归 因果语言模型 生成解码 top-k top-p temperature 重复惩罚 机器学习",
     "slug": "gpt-sampling",
     "summary": "把三个候选词的分数算成概率，观察温度、top-k 和 top-p 怎样改变续写。",
@@ -252,6 +494,16 @@ window.QI_ARTICLES = [
     "topic": "GPT 采样"
   },
   {
+    "headings": [
+      "ROS 2 是什么",
+      "从包、可执行程序到节点",
+      "先读图，再读消息",
+      "一次请求和一次应答用服务",
+      "有进度、可能取消的任务用动作",
+      "为需要传的数据选接口与 QoS",
+      "录制一段海龟速度命令",
+      "从同一起点回放并核对结果"
+    ],
     "keywords": "ROS2 ROS 2 Jazzy turtlesim 节点 包 消息 话题 服务 动作 通信 ROS 图 CLI rosbag2 QoS 录包 回放 系统与通信",
     "slug": "ros2",
     "summary": "在 Jazzy 的海龟模拟器里搭一张通信图。先用话题控制速度，再调用服务、观察动作反馈，最后录下命令并验证回放。",
@@ -259,6 +511,12 @@ window.QI_ARTICLES = [
     "topic": "ROS 2"
   },
   {
+    "headings": [
+      "深度图里的数究竟量到了哪里",
+      "从像素算出一个空间点",
+      "两条 30 Hz 的流也会错开",
+      "给建图端做一次最小验收"
+    ],
     "keywords": "RGB-D ROS 2 图像 深度 内参 时间戳 同步 里程计 TF 系统与通信",
     "slug": "rgbd-sensor-contract",
     "summary": "解释 RGB-D 输入的颜色、深度、内参、时间戳和坐标系，并用一个已知像素计算相机空间的位置。",
@@ -266,6 +524,12 @@ window.QI_ARTICLES = [
     "topic": "RGB-D 接口"
   },
   {
+    "headings": [
+      "字节有顺序，消息边界从哪里来",
+      "给一条消息安排 15 个字节",
+      "在纸上走两次接收",
+      "不接设备也能验证拆帧"
+    ],
     "keywords": "TCP IP 计算机网络 字节序 半包 粘包 协议 socket 系统与通信",
     "slug": "network",
     "summary": "从一条 15 字节的控制消息入手，计算接收缓冲区何时能交付一帧，并核对字段的字节序。",
@@ -273,6 +537,12 @@ window.QI_ARTICLES = [
     "topic": "计算机网络"
   },
   {
+    "headings": [
+      "路由表中的地址表示一段范围",
+      "手算一次最长前缀匹配",
+      "Linux 还要先决定查哪张表",
+      "把选路与通信分开验证"
+    ],
     "keywords": "IPv4 CIDR 网络前缀 最长前缀匹配 路由表 默认路由 iproute2 dev src metric 系统与通信",
     "slug": "ipv4-route-selection",
     "summary": "用三个重叠的 IPv4 前缀推算出口，再用 Linux 的只读查询区分选路结果和端到端连通性。",
@@ -280,6 +550,12 @@ window.QI_ARTICLES = [
     "topic": "IPv4 路由"
   },
   {
+    "headings": [
+      "服务单元和进程有不同的寿命",
+      "Type=oneshot 在等待什么",
+      "退出信息怎样从子进程传回来",
+      "从三个入口读同一次运行"
+    ],
     "keywords": "操作系统 Linux systemd oneshot RemainAfterExit waitpid EINTR 生命周期 进程 状态 信号 系统与通信",
     "slug": "oneshot-service",
     "summary": "区分服务单元、操作系统进程和任务留下的效果，解释 active (exited) 与一次性启动的关系。",
@@ -287,6 +563,12 @@ window.QI_ARTICLES = [
     "topic": "Linux 进程"
   },
   {
+    "headings": [
+      "状态、事件和动作",
+      "一次加注的中间步骤",
+      "用像素距离解释终点条件",
+      "在转移处记录一次结果"
+    ],
     "keywords": "自动定容 工作流 状态机 注液 dosing 完成事件 视觉测量 上位机 工程实践",
     "slug": "dosing-states",
     "summary": "让等待、找瓶、锁定刻度和跟踪液面拥有明确的输入、转移条件和完成动作。",
@@ -294,6 +576,12 @@ window.QI_ARTICLES = [
     "topic": "状态机"
   },
   {
+    "headings": [
+      "将“到达”写成可以测量的量",
+      "按顺序代入一次数据",
+      "全局坐标跳变也会跨进目标圈",
+      "用相似但不同的轨迹检验"
+    ],
     "keywords": "导航 目标检查 速度 容差 位姿 时间戳 Nav2 map odom 工程实践",
     "slug": "navigation-settling",
     "summary": "用位置、朝向、速度和时间窗口区分经过目标、停在目标附近，以及定位修正造成的假到达。",
@@ -301,6 +589,12 @@ window.QI_ARTICLES = [
     "topic": "导航状态确认"
   },
   {
+    "headings": [
+      "先写出状态的主人和寿命",
+      "恢复界面要经过只读路径",
+      "两次请求可能倒着回来",
+      "做一次跨端验收"
+    ],
     "keywords": "网页状态 持久化 前端 状态管理 刷新 多端 并发 竞态 版本 条件更新 请求 控制台 工程实践",
     "slug": "web-state",
     "summary": "从刷新和双端编辑两个场景出发，决定数据存在哪里、如何识别过期响应，以及何时只恢复画面。",
@@ -308,6 +602,12 @@ window.QI_ARTICLES = [
     "topic": "网页状态"
   },
   {
+    "headings": [
+      "采集、编码和观看是三件事",
+      "四秒会积压多少帧",
+      "文件能播放，不代表时间线正确",
+      "停止记录时的三次交接"
+    ],
     "keywords": "定容 录像 JPEG ffmpeg MP4 后台线程 异步 队列 retention 单元测试 观测 工程实践",
     "slug": "session-recording",
     "summary": "用每秒 25 帧的输入计算写盘积压，再区分采集时刻、视频播放速度和会话真正完成的时刻。",
@@ -315,6 +615,12 @@ window.QI_ARTICLES = [
     "topic": "会话录像"
   },
   {
+    "headings": [
+      "把一次点击变成一项有身份的任务",
+      "没有一个百分比能代表所有阶段",
+      "进程退出只是收尾的一部分",
+      "拿临时文件做两个小实验"
+    ],
     "keywords": "异步任务 mesh 网格导出 进度 恢复 进程 PID 实验版本 作业管理 工程实践",
     "slug": "splat-mesh-job",
     "summary": "把请求受理、进程退出和文件可下载分开，用网格导出说明后台任务的状态模型。",
@@ -322,6 +628,12 @@ window.QI_ARTICLES = [
     "topic": "后台任务"
   },
   {
+    "headings": [
+      "先给旧行为一个可以重建的起点",
+      "同一个操作执行第二次",
+      "把失败放到两个不同位置",
+      "最后走一次真实入口"
+    ],
     "keywords": "配置 回归测试 C++ CTest 网络配置 备份 恢复 幂等 软件工程 工程实践",
     "slug": "config-regression",
     "summary": "用临时目录重现旧配置，依次验证首次生效、重复执行、失败与撤回后的结果。",
@@ -329,6 +641,12 @@ window.QI_ARTICLES = [
     "topic": "配置测试"
   },
   {
+    "headings": [
+      "用一份清单回答四个问题",
+      "换工作目录试一次",
+      "何时让别人看见新版本",
+      "在移动过的副本里验收"
+    ],
     "keywords": "模型清单 版本管理 静态打包 相对路径 检查点 C++ 文件系统 SHA-256 3DGS 数字孪生 工程实践",
     "slug": "splat-model-manifest",
     "summary": "让模型、相机、参数和坐标约定成套发布，换个目录再试一次即可发现遗留的路径依赖。",
@@ -336,6 +654,11 @@ window.QI_ARTICLES = [
     "topic": "模型清单"
   },
   {
+    "headings": [
+      "先分清编译、链接和运行",
+      "让下游链接一个目标",
+      "用最小消费者验收"
+    ],
     "keywords": "C++ ROS 2 ament CMake 共享库 ABI 二进制 发布 依赖 overlay 工程实践",
     "slug": "ros-binary-package",
     "summary": "沿着头文件、链接符号和动态加载三个阶段，检查一个 C++ 库能否真正交给另一个工作空间使用。",
@@ -343,6 +666,12 @@ window.QI_ARTICLES = [
     "topic": "二进制交付"
   },
   {
+    "headings": [
+      "一页文章在服务器上是什么",
+      "在两个目录里手算同一条引用",
+      "问号和井号各自归谁处理",
+      "用浏览器检查真实路径"
+    ],
     "keywords": "HTML 静态网站 相对路径 URL 子路径 目录 查询参数 锚点 部署 浏览器 CSS 工程实践",
     "slug": "static-pages",
     "summary": "用同一个资源名对照首页和文章页，分清相对引用、站点根路径、查询参数和页内锚点。",
